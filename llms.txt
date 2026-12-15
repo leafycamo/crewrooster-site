@@ -1,0 +1,20 @@
+# CrewRooster
+
+> CrewRooster (https://crewrooster.com) is software for contractors and home service businesses, based in London, Ontario, Canada. It gives a business a website written for its trade, one place for every job request, a shared business texting number for the crew, and a view of quotes, wins and jobs that need a follow-up. CrewRooster is opening to its first contractors soon; early access requests go to dave@crewrooster.com.
+
+## Pricing (same number in CAD for Canada and USD for the United States)
+- Starter: $79/month, up to 3 users
+- Crew: $129/month, up to 5 users
+- Team: $199/month, up to 10 users
+- Every plan includes every feature and a free website.
+- Texting add-on: $10/month for a shared business number with 250 texts; then 5 cents a text.
+- The Full Coop add-on: $499 once, then $69/month, for a custom-designed website on your own domain with a business email address.
+- Cancel any time; the account works until the end of the paid month.
+
+## Pages
+- [Home and pricing](https://crewrooster.com/)
+- [Terms](https://crewrooster.com/terms.html)
+- [Privacy](https://crewrooster.com/privacy.html)
+- [Texting terms](https://crewrooster.com/texting-terms.html)
+
+Website by The Northern Lights Studio (https://thenorthernlightsstudio.com/).
