@@ -11,8 +11,16 @@
 - The Full Coop add-on: $499 once, then $69/month, for a custom-designed website on your own domain with a business email address.
 - Cancel any time; the account works until the end of the paid month.
 
+## After-hours AI phone answering (https://crewrooster.com/after-hours.html)
+- One plan: $99/month, 400 after-hours minutes included, $0.26/min over that.
+- $199 one-time setup, charged when the paid plan starts; waived on the yearly plan: $990 a year (2 months free). Yearly cancelled within 30 days: $990 back minus $199 (setup), minus 1 month ($99), minus any overage (up to $692 back).
+- Trial: 7 nights for 99 cents, with up to 50 minutes of calls; after 7 nights the plan continues at $99/month plus the $199 setup unless cancelled (reminders 3 days and 1 day before). At 50 trial minutes the call in progress finishes and the service pauses; nothing is charged automatically. The customer clicks "Start my plan" in their customer page or the email: $99/month + $199 setup, or $990/year with the setup free. A call still running is ended politely at 60 total trial minutes. Emails at 25 and 38 minutes warn that it pauses at 50.
+- AI answers on the first ring with a local number; emergency sorting (gas, fire and flooding callers are told to call 911 first); emergency rate offer (after-hours rate tonight or regular rate in the morning); live put-through to the on-call tech; alert call if the tech does not answer; spam blocking; the owner edits rates, hours and rules in their own customer page.
+- Demo line: (931) 516-8659. Canada and USA.
+
 ## Pages
 - [Home and pricing](https://crewrooster.com/)
+- [After-hours AI phone answering](https://crewrooster.com/after-hours.html)
 - [Terms](https://crewrooster.com/terms.html)
 - [Privacy](https://crewrooster.com/privacy.html)
 - [Texting terms](https://crewrooster.com/texting-terms.html)
