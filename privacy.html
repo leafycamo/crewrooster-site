@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-/vhRKvn6ttsw0hj9PC4rKOO2GM16xN15gs3swnYn05E=' 'sha256-KCZtT/oyRdtkusnpK83H3SVT1Bc7i5HkGUzTZ1Zz6Hc='; style-src 'sha256-4/7PrQwJByCw1xcAyCN8SFceiQitBNQ6br3OI2TYvE0='"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-/vhRKvn6ttsw0hj9PC4rKOO2GM16xN15gs3swnYn05E=' 'sha256-KCZtT/oyRdtkusnpK83H3SVT1Bc7i5HkGUzTZ1Zz6Hc=' 'sha256-Gf3zQ1TNsHT26rs0e/5Rvj+/ZU41ZrEsrUnseJnKuag='; style-src 'sha256-4/7PrQwJByCw1xcAyCN8SFceiQitBNQ6br3OI2TYvE0=' 'sha256-lKthc8KMjOEnCfeGTYIi4l9v/6+kwf/vmrUj0Mt540A='; connect-src https://thenorthernlightsstudio.com/api/crewrooster-chat"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | CrewRooster</title><script>(function(){try{var t=localStorage.getItem('cr-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})()</script><style>/* CrewRooster "glass" theme. Original design: dark smoked glass over a warm backdrop, orange accent.
    Everything is driven by the tokens below, so the main app can reuse this file as is.
    Rule of thumb: glass is for surfaces, never for text. Text stays bright and at least 15px. */
@@ -221,7 +221,256 @@ a.wx-strip:hover{border-color:var(--edge-strong)}
   background:var(--bg);color:var(--ink);transform:translateY(calc(-100% - 16px))}
 .skip-link:focus{transform:none;outline:2px solid currentColor;outline-offset:2px}
 #main-content{scroll-margin-top:8rem}
-</style></head><body class=""><a class="skip-link" href="#main-content">Skip to content</a>
+</style><style id="crchat-css">/* CrewRooster helper chat: same glass tokens as the page, so dark and light themes both work. */
+.crchat-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button.crchat-fab:not(.plain){position:fixed;top:auto;right:18px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;margin:0;font-size:1rem}
+.crchat-fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.crchat-panel{position:fixed;inset:auto 18px 84px auto;z-index:51;margin:0;padding:0;width:min(380px,calc(100vw - 24px));
+  max-height:min(580px,calc(100dvh - 110px));border:1px solid var(--edge-strong);border-radius:var(--radius);color:var(--ink);
+  background:linear-gradient(var(--glass-strong),var(--glass-strong)),var(--bg);box-shadow:var(--shadow);overflow:hidden;font:15px/1.5 'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(140%);backdrop-filter:blur(var(--blur)) saturate(140%)}
+.crchat-panel[open]{display:flex;flex-direction:column}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.crchat-panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
+.crchat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--edge);flex:none}
+.crchat-title{margin:0;flex:0 1 auto;min-width:0;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}
+.crchat-title i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.9rem}
+.crchat-ai{font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:999px;border:1px solid currentColor;color:var(--good);background:var(--good-bg)}
+.crchat-hbtns{display:flex;gap:6px;flex:none}
+.crchat-panel .crchat-hbtn{min-height:40px;min-width:40px;padding:6px 12px;font-size:.88rem;margin:0;top:0;background:var(--inset);border:1px solid var(--edge-strong);color:var(--ink);box-shadow:none;text-shadow:none;display:inline-flex;align-items:center;justify-content:center}
+.crchat-panel .crchat-hbtn:active{top:0;box-shadow:none}
+.crchat-x{padding:0}
+.crchat-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.crchat-log{flex:1 1 auto;min-height:170px;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
+.crchat-msg{max-width:90%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;line-height:1.5}
+.crchat-bot{align-self:flex-start;background:var(--inset);border:1px solid var(--edge);border-bottom-left-radius:5px}
+.crchat-user{align-self:flex-end;background:rgba(255,138,61,.22);border:1px solid rgba(255,138,61,.5);border-bottom-right-radius:5px}
+.crchat-err{align-self:flex-start;background:var(--bad-bg);border:1px solid var(--bad);border-bottom-left-radius:5px}
+.crchat-wait{color:var(--muted)}
+.crchat-msg a{color:var(--link);word-break:break-word}
+.crchat-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;white-space:normal}
+.crchat-msg a.crchat-act{display:inline-flex;align-items:center;min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--accent);background:rgba(255,138,61,.14);color:var(--ink);font-weight:700;font-size:.88rem;text-decoration:none}
+.crchat-msg a.crchat-act:hover{background:rgba(255,138,61,.26)}
+.crchat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;flex:none}
+.crchat-chips[hidden]{display:none}
+.crchat-panel .crchat-chip{min-height:36px;padding:6px 12px;margin:0;top:0;font-size:.88rem;font-weight:600;background:var(--inset);border:1px solid var(--edge-strong);color:var(--ink);box-shadow:none;text-shadow:none}
+.crchat-panel .crchat-chip:hover{border-color:var(--accent)}
+.crchat-panel .crchat-chip:active{top:0;box-shadow:none}
+.crchat-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 4px;border-top:1px solid var(--edge);flex:none;margin:0}
+.crchat-input{flex:1;min-width:0;min-height:46px;max-height:120px;font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);padding:11px 12px;border:1px solid var(--edge-strong);border-radius:12px;background:var(--inset);resize:none}
+.crchat-panel .crchat-send{min-height:46px;margin:0 0 4px;padding:0 16px;flex:none}
+.crchat-send:disabled{opacity:.55;cursor:not-allowed}
+.crchat-meta{margin:0;padding:4px 14px 10px;font-size:.8rem;line-height:1.4;color:var(--muted);flex:none}
+.crchat-meta a{color:var(--link)}
+.crchat-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.crchat-panel :focus-visible,.crchat-fab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.crchat-log:focus-visible{outline-offset:-3px}
+html.crchat-on body{padding-bottom:76px}
+@media (prefers-reduced-motion:no-preference){.crchat-panel[open]{animation:crchat-in .18s ease-out}
+  @keyframes crchat-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media (max-width:560px){
+  button.crchat-fab:not(.plain){right:12px;bottom:12px;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}
+  .crchat-fablabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .crchat-panel{inset:auto 8px 8px 8px;width:auto;max-height:calc(100dvh - 16px);border-radius:18px}
+  html.crchat-open button.crchat-fab{display:none}
+}
+@media (forced-colors:active){.crchat-panel,.crchat-msg,.crchat-input,.crchat-fab{border:1px solid CanvasText}}</style></head><body class=""><a class="skip-link" href="#main-content">Skip to content</a>
 <div class="backdrop" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="index.html"><i aria-hidden="true">C</i>CrewRooster</a><span class="spacer"></span><button class="plain icon" id="theme" type="button" aria-label="Switch between dark and light" title="Dark or light">&#9680;</button><a class="btn small" href="mailto:dave@crewrooster.com?subject=CrewRooster%20early%20access">Request early access</a></header>
-<main id="main-content" tabindex="-1"><div class="head"><div><h1>Privacy Policy</h1><p class="muted">Last updated: November 13, 2026</p></div></div><p class="note warn">Draft. This page has not been reviewed by a lawyer and is not yet in force.</p><p>CrewRooster accounts are for people aged 18 or older acting for a business.</p><section class="box legal"><h2>The short version</h2><p>This service is operated as CrewRooster, a registered sole proprietorship in Ontario, Canada. We collect what we need to run the service, we do not sell personal information, and we do not share mobile phone numbers or text-message consent with anyone for their own marketing. Questions: <a href="mailto:dave@crewrooster.com">dave@crewrooster.com</a>.</p><h2>Whose information this covers</h2><p><strong>Our customers:</strong> the contractors and home service businesses that use CrewRooster, and their staff.</p><p><strong>Their customers:</strong> people who ask one of those businesses for a quote, or who exchange texts with it. For this information the business decides how it is used and CrewRooster stores and handles it on the business's behalf.</p><h2>What we collect</h2><p><strong>From businesses that sign up:</strong> company name, trade, city, business phone and email, the names and emails of team members, and what the business puts on its website, including photos.</p><p><strong>Payment details:</strong> card numbers are entered on our payment provider's own page and are never seen or stored by CrewRooster. We keep the card brand, the last four digits, and a record of charges.</p><p><strong>From people who use a business's website form:</strong> name, phone number, optional email and area, what they need done, and whether they ticked the box agreeing to text updates.</p><p><strong>Text messages:</strong> the content, time and phone numbers of texts between a business and its customers, and whether a customer has asked to stop.</p><p><strong>Technical information:</strong> a sign-in cookie that keeps a team member signed in, and the internet address of someone who submits a website form, used only to block abuse.</p><h2>How we use it</h2><p>To provide the service: to show the business its requests and messages, send its texts, publish its website, bill it, and keep its account secure.</p><p>To send the business emails about its account, such as receipts, payment problems and usage notices.</p><p>We do not use customers' messages or contact details for advertising.</p><h2>Text messages and phone numbers</h2><p>A person's mobile number and their agreement to receive texts are used only so that the business they contacted can text them. <strong>We do not sell, rent or share mobile numbers or text-message consent with third parties or affiliates for marketing or promotional purposes.</strong></p><p>Anyone can stop texts from a business at any time by replying STOP. See the <a href="texting-terms.html">Texting terms</a>.</p><h2>Who we share it with</h2><p>Companies that help us run the service, and only for that purpose: a payment provider (Stripe) for card payments, a text-message provider (SignalWire) to deliver texts, a hosting provider to store data, an email provider to send account emails, and a weather provider (Open-Meteo), which is sent only an approximate location, to the nearest kilometre, and nothing that identifies a business or a person.</p><p>Authorities, if the law requires it. A buyer of the business, if CrewRooster is ever sold, under the same commitments as this policy.</p><h2>Where it is kept and for how long</h2><p>Information may be stored and processed in Canada and the United States.</p><p>We keep account information while the account is open. After an account ends we keep it for 30 days and then delete it, except records we must keep for tax or legal reasons.</p><h2>Your choices</h2><p>You can ask to see, correct or delete the personal information we hold about you by writing to <a href="mailto:dave@crewrooster.com">dave@crewrooster.com</a>. If you are a customer of a business that uses CrewRooster, we will pass your request to that business, which decides how to respond.</p><p>If you are not satisfied with our answer, you can contact the Office of the Privacy Commissioner of Canada.</p><h2>Security</h2><p>Sign-in cookies cannot be read by scripts. Each business can reach only its own information, and staff see only what their role allows. Card details are handled by our payment provider. Uploaded photos are checked and stripped of hidden location data. No system is perfectly secure, and we will tell affected customers if a breach puts their information at real risk.</p><h2>Changes</h2><p>If this policy changes we will post the new version here and email account owners before it takes effect.</p></section><footer class="foot"><a href="index.html#pricing">Pricing</a><a href="after-hours.html">After-hours phone answering</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="texting-terms.html">Texting terms</a><a href="mailto:dave@crewrooster.com">dave@crewrooster.com</a><a href="https://thenorthernlightsstudio.com/" rel="noopener">Websites by The Northern Lights Studio</a><span class="muted">CrewRooster, London, Ontario, Canada</span></footer></main><script>document.getElementById('theme').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('cr-theme',t)}catch(e){}})</script></body></html>
+<main id="main-content" tabindex="-1"><div class="head"><div><h1>Privacy Policy</h1><p class="muted">Last updated: December 16, 2026</p></div></div><p class="note warn">Draft. This page has not been reviewed by a lawyer and is not yet in force.</p><p>CrewRooster accounts are for people aged 18 or older acting for a business.</p><section class="box legal"><h2>The short version</h2><p>This service is operated as CrewRooster, a registered sole proprietorship in Ontario, Canada. We collect what we need to run the service, we do not sell personal information, and we do not share mobile phone numbers or text-message consent with anyone for their own marketing. Questions: <a href="mailto:dave@crewrooster.com">dave@crewrooster.com</a>.</p><h2>Whose information this covers</h2><p><strong>Our customers:</strong> the contractors and home service businesses that use CrewRooster, and their staff.</p><p><strong>Their customers:</strong> people who ask one of those businesses for a quote, or who exchange texts with it. For this information the business decides how it is used and CrewRooster stores and handles it on the business's behalf.</p><h2>What we collect</h2><p><strong>From businesses that sign up:</strong> company name, trade, city, business phone and email, the names and emails of team members, and what the business puts on its website, including photos.</p><p><strong>Payment details:</strong> card numbers are entered on our payment provider's own page and are never seen or stored by CrewRooster. We keep the card brand, the last four digits, and a record of charges.</p><p><strong>From people who use a business's website form:</strong> name, phone number, optional email and area, what they need done, and whether they ticked the box agreeing to text updates.</p><p><strong>Text messages:</strong> the content, time and phone numbers of texts between a business and its customers, and whether a customer has asked to stop.</p><p><strong>Technical information:</strong> a sign-in cookie that keeps a team member signed in, and the internet address of someone who submits a website form, used only to block abuse.</p><h2>How we use it</h2><p>To provide the service: to show the business its requests and messages, send its texts, publish its website, bill it, and keep its account secure.</p><p>To send the business emails about its account, such as receipts, payment problems and usage notices.</p><p>We do not use customers' messages or contact details for advertising.</p><h2>Text messages and phone numbers</h2><p>A person's mobile number and their agreement to receive texts are used only so that the business they contacted can text them. <strong>We do not sell, rent or share mobile numbers or text-message consent with third parties or affiliates for marketing or promotional purposes.</strong></p><p>Anyone can stop texts from a business at any time by replying STOP. See the <a href="texting-terms.html">Texting terms</a>.</p><h2>Who we share it with</h2><p>Companies that help us run the service, and only for that purpose: a payment provider (Stripe) for card payments, a text-message provider (SignalWire) to deliver texts, a hosting provider to store data, an email provider to send account emails, and an AI service (Anthropic) to answer questions typed into the website chat helper, a weather provider (Open-Meteo), which is sent only an approximate location, to the nearest kilometre, and nothing that identifies a business or a person.</p><p>Authorities, if the law requires it. A buyer of the business, if CrewRooster is ever sold, under the same commitments as this policy.</p><h2 id="chat">The website chat helper</h2><p>The chat helper on this website is an AI. What you type is sent to an AI service (currently Anthropic's Claude) to answer your question, through the systems of our sister company, The Northern Lights Studio. We do not store what you type. We keep the time and the length of each question for 30 days, and a one-way scrambled code of your connection (not your internet address) for 24 hours, only to stop abuse and limit use. The helper cannot sign you up, take payments or see any account. Please do not type passwords, card numbers or other sensitive details into it.</p><h2>Where it is kept and for how long</h2><p>Information may be stored and processed in Canada and the United States.</p><p>We keep account information while the account is open. After an account ends we keep it for 30 days and then delete it, except records we must keep for tax or legal reasons.</p><h2>Your choices</h2><p>You can ask to see, correct or delete the personal information we hold about you by writing to <a href="mailto:dave@crewrooster.com">dave@crewrooster.com</a>. If you are a customer of a business that uses CrewRooster, we will pass your request to that business, which decides how to respond.</p><p>If you are not satisfied with our answer, you can contact the Office of the Privacy Commissioner of Canada.</p><h2>Security</h2><p>Sign-in cookies cannot be read by scripts. Each business can reach only its own information, and staff see only what their role allows. Card details are handled by our payment provider. Uploaded photos are checked and stripped of hidden location data. No system is perfectly secure, and we will tell affected customers if a breach puts their information at real risk.</p><h2>Changes</h2><p>If this policy changes we will post the new version here and email account owners before it takes effect.</p></section><footer class="foot"><a href="index.html#pricing">Pricing</a><a href="after-hours.html">After-hours phone answering</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="texting-terms.html">Texting terms</a><a href="mailto:dave@crewrooster.com">dave@crewrooster.com</a><a href="https://thenorthernlightsstudio.com/" rel="noopener">Websites by The Northern Lights Studio</a><span class="muted">CrewRooster, London, Ontario, Canada</span></footer></main><script>document.getElementById('theme').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('cr-theme',t)}catch(e){}})</script><script id="crchat-js">/* CrewRooster website helper (an AI). No cookies, no storage. Talks only to the endpoint below (CSP connect-src).
+   It answers questions and gives steps and links; it cannot sign anyone up, take payments or see accounts. */
+(function () {
+  "use strict";
+  var API = "https://thenorthernlightsstudio.com/api/crewrooster-chat";
+  var EMAIL = "sales@crewrooster.com";
+  var TRIAL = "https://crewrooster-afterhours-worker.noisy-darkness-55fc.workers.dev/start-trial";
+  var EARLY = "mailto:" + EMAIL + "?subject=CrewRooster%20early%20access";
+  var STARTERS = [
+    ["Prices", "What are all the prices?"],
+    ["99¢ trial", "How does the 99 cent after-hours trial work?"],
+    ["Forward my calls", "How do I forward my calls?"],
+    ["Cancel", "How do I cancel?"],
+    ["Early access", "How do I get early access?"]
+  ];
+  var maxChars = 500, maxPerChat = 10, greeting = "Hi, I'm the CrewRooster helper. I'm an AI.";
+  var chatId = newId(), history = [], sent = 0, busy = false;
+
+  function newId() {
+    var a = new Uint8Array(8); crypto.getRandomValues(a);
+    return "cr_" + Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function icon(paths) {
+    var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+    paths.forEach(function (d) { var p = document.createElementNS(ns, "path"); p.setAttribute("d", d); s.appendChild(p); });
+    return s;
+  }
+  function link(href, text, cls) {
+    var a = el("a", cls || null, text);
+    a.href = href;
+    if (/^https:/.test(href) && href.indexOf("https://crewrooster.com/") !== 0) a.rel = "noopener";
+    return a;
+  }
+
+  // Turn known-safe addresses in a reply into links; everything else stays plain text.
+  var LINK_RE = /(https:\/\/(?:www\.)?crewrooster\.com\/[^\s<>"')]*|https:\/\/crewrooster\.com\b|https:\/\/crewrooster-afterhours-worker\.noisy-darkness-55fc\.workers\.dev\/start-trial|https:\/\/thenorthernlightsstudio\.com\/?[^\s<>"')]*|[a-z0-9._%+-]+@crewrooster\.com|\(931\) 516-8659)/gi;
+  function fillReply(node, text) {
+    var last = 0, m;
+    LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(text))) {
+      var raw = m[0], tail = "";
+      while (/[.,;:!?]$/.test(raw)) { tail = raw.slice(-1) + tail; raw = raw.slice(0, -1); }
+      node.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var href = raw.indexOf("@") > 0 ? "mailto:" + raw : raw.charAt(0) === "(" ? "tel:+19315168659" : raw;
+      node.appendChild(link(href, raw));
+      if (tail) node.appendChild(document.createTextNode(tail));
+      last = m.index + m[0].length;
+    }
+    node.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function build() {
+    document.documentElement.classList.add("crchat-on");
+    var fab = el("button", "crchat-fab");
+    fab.type = "button"; fab.id = "crchat-fab";
+    fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "crchat-panel");
+    fab.appendChild(icon(["M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z", "M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01"]));
+    fab.appendChild(el("span", "crchat-fablabel", "Questions?"));
+    fab.setAttribute("aria-label", "Open the CrewRooster helper chat");
+
+    var panel = el("dialog", "crchat-panel");
+    panel.id = "crchat-panel"; panel.setAttribute("aria-labelledby", "crchat-title");
+    var head = el("div", "crchat-head");
+    var title = el("h2", "crchat-title"); title.id = "crchat-title";
+    var logo = el("i", null, "C"); logo.setAttribute("aria-hidden", "true");
+    title.appendChild(logo); title.appendChild(document.createTextNode("CrewRooster helper "));
+    title.appendChild(el("span", "crchat-ai", "AI"));
+    var newBtn = el("button", "crchat-hbtn", "New chat"); newBtn.type = "button";
+    var closeBtn = el("button", "crchat-hbtn crchat-x"); closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Close chat"); closeBtn.appendChild(icon(["M6 6l12 12", "M18 6L6 18"]));
+    var hb = el("div", "crchat-hbtns"); hb.appendChild(newBtn); hb.appendChild(closeBtn);
+    head.appendChild(title); head.appendChild(hb);
+
+    var log = el("div", "crchat-log");
+    log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite"); log.setAttribute("aria-label", "Chat messages");
+    log.tabIndex = 0;
+
+    var chips = el("div", "crchat-chips"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Quick questions");
+    STARTERS.forEach(function (s) {
+      var b = el("button", "crchat-chip", s[0]); b.type = "button";
+      b.addEventListener("click", function () { send(s[1]); });
+      chips.appendChild(b);
+    });
+
+    var form = el("form", "crchat-form"); form.noValidate = true;
+    var lab = el("label", "crchat-sr", "Your question"); lab.htmlFor = "crchat-input";
+    var input = el("textarea", "crchat-input"); input.id = "crchat-input"; input.rows = 1; input.maxLength = maxChars;
+    input.placeholder = "Ask about prices, the trial, forwarding…"; input.setAttribute("aria-describedby", "crchat-hint");
+    var sendBtn = el("button", "crchat-send", "Send"); sendBtn.type = "submit";
+    form.appendChild(lab); form.appendChild(input); form.appendChild(sendBtn);
+
+    var meta = el("p", "crchat-meta"); meta.id = "crchat-hint";
+    meta.appendChild(document.createTextNode("AI helper. It can't sign you up or see accounts. Don't share passwords or card numbers. "));
+    meta.appendChild(link("privacy.html#chat", "Privacy"));
+    var count = el("span", "crchat-count"); meta.appendChild(count);
+
+    panel.appendChild(head); panel.appendChild(log); panel.appendChild(chips); panel.appendChild(form); panel.appendChild(meta);
+    document.body.appendChild(fab); document.body.appendChild(panel);
+
+    function actions(text, isErr) {
+      var row = el("div", "crchat-acts"), any = false;
+      function add(href, label) { row.appendChild(link(href, label, "crchat-act")); any = true; }
+      if (/trial|99 cents|99¢/i.test(text) && !/cancel/i.test(text)) add(TRIAL, "Start the 99¢ trial");
+      if (/early access|sign[- ]?up|opening to its first/i.test(text)) add(EARLY, "Request early access");
+      if (isErr || /email/i.test(text) && !any) add("mailto:" + EMAIL, "Email us");
+      return any ? row : null;
+    }
+    function add(kind, text, opts) {
+      var b = el("div", "crchat-msg crchat-" + kind);
+      if (kind === "user") b.textContent = text; else fillReply(b, text);
+      var row = kind !== "user" && !(opts && opts.noActs) ? actions(text, kind === "err") : null;
+      if (row) b.appendChild(row);
+      log.appendChild(b); log.scrollTop = log.scrollHeight;
+      return b;
+    }
+    function counter() {
+      count.textContent = " " + input.value.length + "/" + maxChars + " · " + Math.max(0, maxPerChat - sent) + " left";
+      input.style.height = "auto"; input.style.height = Math.min(120, input.scrollHeight) + "px";
+    }
+    function reset() {
+      chatId = newId(); history = []; sent = 0; busy = false;
+      log.textContent = ""; add("bot", greeting, { noActs: true });
+      chips.hidden = false; input.disabled = false; sendBtn.disabled = false; input.value = ""; counter();
+    }
+    function open() {
+      if (panel.open) return;
+      panel.show();
+      fab.setAttribute("aria-expanded", "true"); fab.setAttribute("aria-label", "Close the CrewRooster helper chat");
+      document.documentElement.classList.add("crchat-open");
+      if (!log.firstChild) reset();
+      input.focus({ preventScroll: true });
+    }
+    function close() {
+      if (!panel.open) return;
+      panel.close();
+      fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-label", "Open the CrewRooster helper chat");
+      document.documentElement.classList.remove("crchat-open");
+      fab.focus({ preventScroll: true });
+    }
+    function send(raw) {
+      var text = String(raw == null ? input.value : raw).trim();
+      if (!text || busy) return;
+      if (sent >= maxPerChat) { add("err", "This chat is full. Click New chat to start again, or email " + EMAIL + "."); return; }
+      chips.hidden = true; input.value = ""; busy = true; sendBtn.disabled = true; counter();
+      add("user", text);
+      var wait = add("bot", "Thinking…", { noActs: true }); wait.classList.add("crchat-wait");
+      fetch(API, { method: "POST", headers: { "content-type": "application/json" }, credentials: "omit",
+        body: JSON.stringify({ message: text, chat_id: chatId, history: history.slice() }) })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .catch(function () { return { ok: false, d: null }; })
+        .then(function (res) {
+          wait.remove(); busy = false; sendBtn.disabled = false;
+          var d = res.d;
+          if (res.ok && d && typeof d.reply === "string") {
+            if (d.chat_id) chatId = d.chat_id;
+            sent += 1;
+            history.push({ role: "user", content: text }, { role: "assistant", content: d.reply });
+            add("bot", d.reply);
+          } else if (d && d.capped) {
+            add("bot", d.reply || "I'm resting for today. Please email " + EMAIL + ".");
+            input.disabled = true; sendBtn.disabled = true;
+          } else {
+            add("err", (d && d.error) || "The helper isn't reachable right now. Please email " + EMAIL + ".");
+            if (d && d.disabled) { input.disabled = true; sendBtn.disabled = true; }
+          }
+          counter();
+          if (!input.disabled) input.focus({ preventScroll: true });
+        });
+    }
+    fab.addEventListener("click", function () { if (panel.open) close(); else open(); });
+    closeBtn.addEventListener("click", close);
+    newBtn.addEventListener("click", function () { reset(); input.focus({ preventScroll: true }); });
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(); } });
+    input.addEventListener("input", counter);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+    form.addEventListener("submit", function (e) { e.preventDefault(); send(); });
+    counter();
+  }
+
+  if (typeof HTMLDialogElement !== "function" || !window.fetch || !window.crypto) return;
+  fetch(API, { headers: { accept: "application/json" }, credentials: "omit" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) {
+      if (!s || s.enabled !== true) return;
+      if (typeof s.greeting === "string" && s.greeting) greeting = s.greeting;
+      if (s.maxChars > 0) maxChars = s.maxChars;
+      if (s.maxMessagesPerChat > 0) maxPerChat = s.maxMessagesPerChat;
+      build();
+    })
+    .catch(function () {});
+})();</script></body></html>
